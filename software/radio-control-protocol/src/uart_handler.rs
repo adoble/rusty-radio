@@ -43,6 +43,8 @@ pub use command::Command;
 mod error;
 pub use error::UartHandlerError;
 
+use crate::{Parameter, Parameters};
+
 const FRAME_BUFFER_LEN: usize = 80;
 const TERMINATOR: char = ';';
 
@@ -113,75 +115,59 @@ where
     /// This is used from the sender side of the interface.
     pub async fn receive_response(
         &mut self,
-        parameters: &mut Vec<String<MAX_PARAMETER_LEN>, MAX_NUMBER_PARAMETERS>,
+        parameters: &mut Parameters,
     ) -> Result<(), UartHandlerError> {
-        //let mut rx_buffer = String::<4>::new();
+        // TODO can not the parameters be sent back as part of the Result?
         // TODO what happens if less than 4 characters are sent back?
-        let mut rx_cmd_buffer = [0u8; 4];
-        self.serial.read_exact(&mut rx_cmd_buffer).await?;
 
-        // TODO what should be the max size of a parameter? Use compile time contraints,
-        let mut param = String::<MAX_PARAMETER_LEN>::new();
+        self.receive_frame().await?;
 
-        let mut error_code: String<3> = String::new();
+        // Find in the frame the response. It may not neccesarily be the first
+        // three characters if the radio is sending back other data
+        let start_position = self
+            .framebuffer()
+            .windows(4)
+            .position(|s| s == b"ACK:" || s == b"ERR:")
+            .ok_or(UartHandlerError::ResponseNotFound)?;
 
-        let mut char_buf = [0u8; 1];
+        let end_position = self
+            .framebuffer
+            .iter()
+            .position(|&c| c == TERMINATOR as u8)
+            .ok_or(UartHandlerError::ResponseNotFound)?;
 
-        match str::from_utf8(&rx_cmd_buffer)? {
-            "ACK:" => {
-                // Load the parameters returned
-                loop {
-                    self.serial.read_exact(&mut char_buf).await?;
+        // Extract the whole response. The terminator is guaranteed by the framebuffer to be the last character.
+        let response_str = &self.framebuffer[start_position..end_position + 1];
 
-                    // SAFETY: A char is always avaialable.
-                    let c = str::from_utf8(&char_buf)?.chars().next().unwrap();
-                    if c != TERMINATOR {
-                        if c != ',' {
-                            param
-                                .push(c)
-                                .map_err(|_| UartHandlerError::ResponseTooLarge)?;
-                        } else {
-                            parameters
-                                .push(param)
-                                .map_err(|_| UartHandlerError::TooManyParameters)?;
-                            param = String::new();
-                        }
-                    } else {
-                        // Terminator found
-                        if !param.is_empty() {
-                            parameters
-                                .push(param)
-                                .map_err(|_| UartHandlerError::TooManyParameters)?
-                        }
-                        break;
-                    }
-                }
+        // Extract the command
+        let command_str = &response_str[0..4];
+
+        let no_parameters = response_str[4..response_str.len() - 1].is_empty();
+
+        // Extract the parameters
+        if !no_parameters {
+            let parameter_strs = response_str[4..response_str.len() - 1].split(|c: &u8| c == &b',');
+
+            for parameter_str in parameter_strs {
+                let s = str::from_utf8(parameter_str)?;
+                let mut param = Parameter::new();
+                param
+                    .push_str(s)
+                    .map_err(|_| UartHandlerError::ParameterTooLarge)?;
+                parameters
+                    .push(param)
+                    .map_err(|_| UartHandlerError::TooManyParameters)?;
             }
-
-            "ERR:" => {
-                let error_code = loop {
-                    self.serial.read_exact(&mut char_buf).await?;
-                    let c = str::from_utf8(&char_buf)?.chars().next().unwrap();
-                    if c != TERMINATOR {
-                        error_code
-                            .push(c)
-                            .map_err(|_| UartHandlerError::ResponseTooLarge)?;
-                    } else {
-                        // Terminator found
-                        break error_code;
-                    }
-                };
-
-                match error_code.as_str() {
-                    "001" => return Err(UartHandlerError::ClientCannotHandleCommand),
-                    _ => return Err(UartHandlerError::ClientSentUnknownErrorCode),
-                };
-            }
-
+        }
+        match command_str {
+            b"ACK:" => Ok(()),
+            b"ERR:" if no_parameters => Err(UartHandlerError::IllFormedReponse),
+            b"ERR:" => match parameters[0].as_str() {
+                "001" => Err(UartHandlerError::ClientCannotHandleCommand),
+                _ => Err(UartHandlerError::ClientSentUnknownErrorCode),
+            },
             _ => return Err(UartHandlerError::IllFormedReponse),
         }
-
-        Ok(())
     }
 
     /// Receives a frame which it places in the frame buffer. The number of bytes is returned.

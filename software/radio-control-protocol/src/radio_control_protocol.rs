@@ -127,7 +127,6 @@ where
             .await?;
 
         if rx_parameters.is_empty() {
-            error!("No parameters returned from query config");
             return Err(RadioControlProtocolError::IncorrectNumberParametersReturned);
         };
 
@@ -325,6 +324,7 @@ pub enum RadioControlProtocolError {
     Timeout = 109,
     UnknownCommand = 110,
     CommandNotFound = 111,
+    ResponseNotFound = 112,
 }
 
 impl From<UartHandlerError> for RadioControlProtocolError {

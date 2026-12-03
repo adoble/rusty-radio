@@ -3,7 +3,7 @@ use std::str::FromStr;
 use embedded_io_async_mock::{Mock as SerialMock, Transaction as SerialTransaction};
 
 use radio_control_protocol::{
-    radio_control_protocol::MAX_PARAMETER_LEN,
+    radio_control_protocol::{MAX_NUMBER_PARAMETERS, MAX_PARAMETER_LEN, Parameter, Parameters},
     uart_handler::{Command, UartHandler, UartHandlerError},
 };
 
@@ -89,9 +89,11 @@ async fn test_receive_response_with_single_parameter() {
 
     let mut serial = SerialMock::new(&expectations);
 
-    let mut uart_handler = UartHandler::new(&mut serial);
+    let mut uart_handler =
+        UartHandler::<'_, _, MAX_PARAMETER_LEN, MAX_NUMBER_PARAMETERS>::new(&mut serial);
 
-    let mut parameters = Vec::<String<40>, 5>::new();
+    // let mut parameters = Vec::<String<40>, 5>::new();
+    let mut parameters = Parameters::new();
 
     let r = uart_handler.receive_response(&mut parameters).await;
 
@@ -110,7 +112,10 @@ async fn test_receive_response_with_many_parameters() {
 
     let mut serial = SerialMock::new(&expectations);
 
-    let mut uart_handler = UartHandler::new(&mut serial);
+    // let mut uart_handler = UartHandler::new(&mut serial);
+
+    let mut uart_handler =
+        UartHandler::<'_, _, MAX_PARAMETER_LEN, MAX_NUMBER_PARAMETERS>::new(&mut serial);
 
     let mut parameters = Vec::<String<40>, 5>::new();
 
@@ -133,7 +138,10 @@ async fn test_receive_response_with_no_parameters() {
 
     let mut serial = SerialMock::new(&expectations);
 
-    let mut uart_handler = UartHandler::new(&mut serial);
+    // let mut uart_handler = UartHandler::new(&mut serial);
+
+    let mut uart_handler =
+        UartHandler::<'_, _, MAX_PARAMETER_LEN, MAX_NUMBER_PARAMETERS>::new(&mut serial);
 
     let mut parameters = Vec::<String<40>, 5>::new();
 
@@ -153,7 +161,10 @@ async fn test_receive_response_with_error() {
 
     let mut serial = SerialMock::new(&expectations);
 
-    let mut uart_handler = UartHandler::new(&mut serial);
+    // let mut uart_handler = UartHandler::new(&mut serial);
+
+    let mut uart_handler =
+        UartHandler::<'_, _, MAX_PARAMETER_LEN, MAX_NUMBER_PARAMETERS>::new(&mut serial);
 
     let mut parameters = Vec::<String<40>, 5>::new();
 
@@ -175,7 +186,10 @@ async fn test_receive_response_with_unknown_error() {
 
     let mut serial = SerialMock::new(&expectations);
 
-    let mut uart_handler = UartHandler::new(&mut serial);
+    // let mut uart_handler = UartHandler::new(&mut serial);
+
+    let mut uart_handler =
+        UartHandler::<'_, _, MAX_PARAMETER_LEN, MAX_NUMBER_PARAMETERS>::new(&mut serial);
 
     let mut parameters = Vec::<String<40>, 5>::new();
 
@@ -197,16 +211,20 @@ async fn test_receive_ill_formed_response() {
 
     let mut serial = SerialMock::new(&expectations);
 
-    let mut uart_handler = UartHandler::new(&mut serial);
+    // let mut uart_handler = UartHandler::new(&mut serial);
 
-    let mut parameters = Vec::<String<40>, 5>::new();
+    let mut uart_handler =
+        UartHandler::<'_, _, MAX_PARAMETER_LEN, MAX_NUMBER_PARAMETERS>::new(&mut serial);
+
+    // let mut parameters = Vec::<String<40>, 5>::new();
+    let mut parameters = Parameters::new();
 
     let r = uart_handler.receive_response(&mut parameters).await;
 
     assert!(r.is_err());
 
     if let Err(error_code) = r {
-        assert_eq!(UartHandlerError::IllFormedReponse, error_code)
+        assert_eq!(UartHandlerError::ResponseNotFound, error_code)
     };
 
     serial.done();

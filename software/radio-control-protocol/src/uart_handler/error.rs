@@ -17,6 +17,7 @@ pub enum UartHandlerError {
     TooManyParameters,
     UnknownCommand,
     FrameBufferOverflow,
+    ResponseNotFound,
 
     ClientCannotHandleCommand,
     ClientSentUnknownErrorCode,
