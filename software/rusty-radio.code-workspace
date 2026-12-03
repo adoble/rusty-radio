@@ -1,0 +1,44 @@
+{
+  "folders": [
+    {
+      "path": "."
+    },
+    {
+      "path": "cross/radio"
+    },
+    {
+      "path": "cross/ui"
+    },
+    {
+      "path": "stations"
+    },
+{
+      "path": "radio-control-protocol"
+    },
+{
+      "path": "ra8875"
+    },
+    {
+      "path": "mock-uart"
+    },
+    {
+      "path": "mcp23s17-async"
+    },
+    {
+      "path": "m3u"
+    },
+    {
+      "path": "periodic-map"
+    },
+{
+      "path": "vs1053-driver"
+    },
+    {
+      "path": "xtask"
+    },
+    {
+      "path": "resources"
+    },
+
+  ]
+}
