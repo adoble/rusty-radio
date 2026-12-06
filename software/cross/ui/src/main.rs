@@ -55,7 +55,8 @@ use static_cell::StaticCell;
 // use crate::task::sync::{TunerEventsChannelPublisher, TunerEventsChannelSubscriber};
 
 #[allow(unused_imports)]
-use log::{debug, error, info, warn};
+// use log::{debug, error, info, warn};
+use defmt::{debug, error, info};
 
 // The address of the mcp23s17 device. This is hardwired on the front panel.
 pub const MULTIPLEXER_DEVICE_ADDR: u8 = 0x00;
@@ -64,10 +65,11 @@ pub const MULTIPLEXER_DEVICE_ADDR: u8 = 0x00;
 pub static MULTIPLEXER_DRIVER: Mutex<CriticalSectionRawMutex, Option<SendableMultiplexerDriver>> =
     Mutex::new(None);
 
-#[panic_handler]
-fn panic(_: &core::panic::PanicInfo) -> ! {
-    loop {}
-}
+// #[panic_handler]
+// fn panic(_: &core::panic::PanicInfo) -> ! {
+//     loop {}
+// }
+use panic_rtt_target as _;
 
 // This creates a default app-descriptor required by the esp-idf bootloader.
 // For more information see: <https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/app_image_format.html#application-description>
@@ -80,9 +82,10 @@ esp_bootloader_esp_idf::esp_app_desc!();
 #[esp_rtos::main]
 async fn main(spawner: Spawner) {
     // Set up the logger
-    esp_println::logger::init_logger(log::LevelFilter::Debug);
+    // esp_println::logger::init_logger(log::LevelFilter::Debug);
     // TODO set the logger level from the environment variables
     // esp_println::logger::init_logger_from_env();
+    rtt_target::rtt_init_defmt!();
 
     let config = esp_hal::Config::default().with_cpu_clock(CpuClock::max());
     let peripherals = esp_hal::init(config);
@@ -154,8 +157,11 @@ async fn main(spawner: Spawner) {
     info!("Radio ready");
 
     // Get the stations configuration from the radio processor and make it static.
+    debug!("Before loading station config");
 
     let station_config = load_station_config(uart).await.unwrap();
+
+    debug!("Loaded station config");
 
     static STATION_CONFIG: StaticCell<StationConfig> = StaticCell::new();
     let station_config = STATION_CONFIG.init(station_config);

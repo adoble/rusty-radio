@@ -22,7 +22,7 @@ use radio_control_protocol::{RadioControlProtocolError, RadioStationId, RadioSta
 pub type RadioReadySignal = Signal<CriticalSectionRawMutex, bool>;
 pub static RADIO_READY_SIGNAL: RadioReadySignal = Signal::new();
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, defmt::Format)]
 pub enum TunerDirection {
     Clockwise,
     CounterClockwise,

@@ -7,9 +7,11 @@ use itoa::Buffer;
 use static_assertions::const_assert;
 
 #[allow(unused_imports)]
-use log::{debug, error, info};
-
+// #[cfg(not(feature = "defmt"))]
+// use log::{debug, error, info};
 use crate::station_config::StationConfig;
+// #[cfg(feature = "defmt")]
+use defmt::{debug, error, info};
 // use crate::uart_handler::RadioCommand;
 use crate::uart_handler::{UartHandler, UartHandlerError, command::Command};
 
@@ -112,13 +114,18 @@ where
 
     /// Queries the configuation of the stations and return the number of stations
     pub async fn query_config(&mut self) -> Result<StationConfig, RadioControlProtocolError> {
+        debug!("Entered query_config");
+
         let cmd = Command::Config;
         let tx_parameters = Parameters::new();
 
+        debug!("query_config: about to send command");
         self.uart_handler
             .send_command(cmd, tx_parameters)
             .await
             .map_err(|_| UartHandlerError::SerialWrite)?;
+
+        debug!("query_config: sent command");
 
         let mut rx_parameters = Parameters::new();
 
@@ -256,7 +263,6 @@ where
 
         // As we cannot display errors as the connection has failed, panic.
         if let Err(e) = result {
-            error!("Unable to send error back: {:?}", e);
             panic!("Unable to send error back: {:?}", e);
         }
     }
@@ -310,7 +316,7 @@ pub enum TunerDirection {
     CounterClockwise,
 }
 
-#[derive(PartialEq, Debug, Clone)]
+#[derive(PartialEq, Debug, Clone, defmt::Format)]
 #[repr(u8)]
 pub enum RadioControlProtocolError {
     Uart(UartHandlerError),

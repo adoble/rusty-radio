@@ -5,7 +5,10 @@ use esp_hal::{Async, gpio::Input, uart::Uart};
 
 //use embedded_io_async::{Read, Write}; // Import the Write trait
 
-use log::*;
+// use log::*;
+#[allow(unused_imports)]
+use defmt::{debug, error, info};
+
 use radio_control_protocol::{
     RadioControlProtocol, RadioControlProtocolError, RadioStationId, RadioStationName,
     StationConfig,
@@ -96,14 +99,23 @@ pub async fn load_station_config<U>(
 where
     U: embedded_io_async::Read + embedded_io_async::Write + 'static,
 {
-    #[cfg(feature = "solo")]
-    return Ok(debug_station_config());
+    // #[cfg(feature = "solo")]
+    // return Ok(debug_station_config());
 
-    let station_config = match load_station_config_from_radio(uart)
-        .with_timeout(UART_TIMEOUT)
-        .await
-        .map_err(|_| RadioControlProtocolError::Timeout)?
-    {
+    // let station_config = match load_station_config_from_radio(uart)
+    //     .with_timeout(UART_TIMEOUT)
+    //     .await
+    //     .map_err(|_| RadioControlProtocolError::Timeout)?
+    // {
+    //     Ok(station_config) => station_config,
+    //     Err(e) => {
+    //         error!("Could not load station from radio, error:{:?}", e);
+    //         return Err(RadioControlProtocolError::CannotLoadStationConfig);
+    //     }
+    // };
+
+    // Again without timeout
+    let station_config = match load_station_config_from_radio(uart).await {
         Ok(station_config) => station_config,
         Err(e) => {
             error!("Could not load station from radio, error:{:?}", e);
@@ -121,10 +133,12 @@ async fn load_station_config_from_radio<U>(
 where
     U: embedded_io_async::Read + embedded_io_async::Write + 'static,
 {
+    debug!("entered load_station_config_from_radio");
     let mut radio_control_protocol = RadioControlProtocol::new(uart);
 
-    //    pub async fn query_config(&mut self) -> Result<usize, RadioControlProtocolError>
+    debug!("radio_control_protocol setup");
     let station_config = radio_control_protocol.query_config().await?;
+    debug!("stations configured");
 
     Ok(station_config)
 }

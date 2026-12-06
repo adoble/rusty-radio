@@ -4,6 +4,11 @@ name         = "ui"
 rust-version = "1.88"
 version      = "0.1.0"
 
+[[bin]]
+name = "ui"
+test = false
+bench = false
+
 [dependencies]
 esp-hal = { version = "~1.1.0", features = ["esp32c3", "unstable"] }
 
@@ -18,6 +23,7 @@ embassy-executor = { version = "0.10.0", features = [] }
 #embassy-executor = { version = "0.9.1", features = [] }
 embassy-time     = "0.5.0"
 
+
 critical-section = "1.2.0"
 static_cell      = "2.1.1"
 
@@ -28,11 +34,16 @@ mcp23s17-async = { git = "https://github.com/Fundevoge/mcp23s17-async.git" }
 periodic-map = {path = "../../periodic-map"}
 
 
-log = { version = "0.4", default-features = false }  # no_std compatible
-esp-println = { version = "0.17.0", features = ["esp32c3", "log-04"] }
+# Debugging with defmt
+defmt = "1.0.1"
+panic-rtt-target = { version = "0.2.0", features = ["defmt"] }
+rtt-target       = { version = "0.6.2", features = ["defmt"] }
 
+# Debugging with esp-println
+# log = { version = "0.4", default-features = false }  # no_std compatible
+# esp-println = { version = "0.17.0", features = ["esp32c3", "log-04"] }
 
-
+# radio-control-protocol = {path = "../../radio-control-protocol", features=["defmt"]}
 radio-control-protocol = {path = "../../radio-control-protocol"}
 heapless = "0.8.0"
 
@@ -41,20 +52,26 @@ heapless = "0.8.0"
 embedded-io-async = "0.7.0"
 embedded-io = "0.7.1"
 
-# [profile.dev]
+
+
+[profile.dev]
 # # Rust debug is too slow.
 # # For debug builds always builds with some optimization
 # opt-level = "s"
+debug = true
 
-# [profile.release]
-# codegen-units    = 1     # LLVM can perform better optimizations using a single thread
-# debug            = 2
-# debug-assertions = false
-# incremental      = false
-# lto              = 'fat'
-# opt-level        = 's'
-# overflow-checks  = false
+[profile.release]
+codegen-units    = 1     # LLVM can perform better optimizations using a single thread
+debug            = 2
+debug-assertions = false
+incremental      = false
+lto              = 'fat'
+opt-level        = 's'
+overflow-checks  = false
 
 [features]
 # The UI processor is working alone (e.g during development)
 solo = []
+
+
+

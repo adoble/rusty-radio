@@ -35,7 +35,8 @@ use embedded_io_async::{Read, Write}; // Import the Write trait
 use heapless::{String, Vec};
 
 #[allow(unused_imports)]
-use log::{debug, error, info};
+// use log::{debug, error, info};
+use defmt::{debug, error, info};
 
 pub mod command;
 pub use command::Command;
@@ -87,8 +88,11 @@ where
         command: Command,
         parameters: Vec<String<MAX_PARAMETER_LEN>, MAX_NUMBER_PARAMETERS>,
     ) -> Result<(), S::Error> {
+        debug!("Entered send_command");
         let cmd: [u8; 3] = (&command).into();
+        debug!("Command is: {:?}", cmd);
         self.serial.write_all(&cmd).await?;
+        debug!("Wrote command: {:?}", cmd);
 
         self.serial.write_all(b":").await?;
 
@@ -119,8 +123,11 @@ where
     ) -> Result<(), UartHandlerError> {
         // TODO can not the parameters be sent back as part of the Result?
         // TODO what happens if less than 4 characters are sent back?
+        debug!("Entered receive_response");
 
         self.receive_frame().await?;
+
+        debug!("receive_response: received frame");
 
         // Find in the frame the response. It may not neccesarily be the first
         // three characters if the radio is sending back other data
@@ -179,6 +186,8 @@ where
     /// that some characters starting a command are at the end of the framebuffer befire it overflows. In which
     /// case it is the responsibilty of the caller to retry sending the command.
     pub async fn receive_frame(&mut self) -> Result<usize, UartHandlerError> {
+        debug!("Entered receive_frame");
+
         let mut len = 0usize;
 
         // Clear any data in the frame buffer
@@ -194,7 +203,7 @@ where
             let mut byte = [0u8; 1];
             self.serial.read_exact(&mut byte).await?; // .map_err(|_| UartHandlerError::ReadError)?;
 
-            debug!("{}: {}", len, char::from(byte[0]));
+            debug!("Read response: {}: {}", len, char::from(byte[0]));
 
             self.framebuffer[len] = byte[0];
             len += 1;

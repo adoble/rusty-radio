@@ -1,7 +1,12 @@
-[target.riscv32imc-unknown-none-elf]
-runner = "espflash flash --monitor --chip esp32c3"
+# Keep compilation settings in this file and user/runtime settings in `esp-config.toml`.
+include = ["esp-config.toml"]
 
-[env]
+[target.riscv32imc-unknown-none-elf]
+# runner = "espflash flash --monitor --chip esp32c3"
+runner = "probe-rs run --chip=esp32c3 --preverify --always-print-stacktrace --no-location"
+
+# [env]
+# DEFMT_LOG = "debug"
 
 [build]
 rustflags = [

@@ -2,9 +2,7 @@
 use core::str::Utf8Error;
 use embedded_io_async::{ErrorKind, ReadExactError};
 
-#[derive(Debug, PartialEq, Clone, Copy)]
-//#[cfg_attr(not(test), derive(defmt::Format))] // Only used when running on target hardware
-
+#[derive(Debug, PartialEq, Clone, Copy, defmt::Format)]
 pub enum UartHandlerError {
     SerialWrite,
     SerialRead,
