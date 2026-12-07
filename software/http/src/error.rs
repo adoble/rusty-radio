@@ -1,4 +1,6 @@
-#[derive(Debug, Clone, PartialEq, Eq)]
+use defmt::{Debug2Format, Format};
+
+#[derive(Debug, Clone, PartialEq, Eq, Format)]
 pub enum RequestError {
     /// Error when trying to convert a string to a fixed-size string.
     StringConversionError,
@@ -8,13 +10,15 @@ pub enum RequestError {
     RequestBuilderCreationError,
 }
 
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq, Format)]
 pub enum ResponseError {
     /// Unexpected EOF
     UnexpectedEof,
 
     /// Failed to parse headers
-    HeaderParse(httparse::Error),
+    // TODO Review as maybe this uses too much memory. Alternative
+    // is to map the foreign enum to a string literal, which defmt interns,
+    HeaderParse(#[defmt(Debug2Format)] httparse::Error),
 
     /// Failed to parse a URL
     //UrlParse(nourl::Error),

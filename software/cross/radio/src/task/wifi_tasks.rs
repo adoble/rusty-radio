@@ -10,7 +10,8 @@ use embassy_time::{Duration, Timer};
 
 use crate::task::sync::WIFI_CONNECTED_SIGNAL;
 
-use log::{error, info};
+#[allow(unused_imports)]
+use defmt::{debug, error, info};
 
 #[embassy_executor::task]
 pub async fn wifi_connect(controller: &'static mut WifiController<'static>) {
@@ -43,7 +44,7 @@ pub async fn wifi_connect(controller: &'static mut WifiController<'static>) {
                 WIFI_CONNECTED_SIGNAL.signal(true)
             }
             Err(e) => {
-                error!("Failed to connect to wifi: {e:?}");
+                error!("Failed to connect to wifi: {}", e);
                 WIFI_CONNECTED_SIGNAL.signal(false);
                 Timer::after(Duration::from_millis(5000)).await
             }

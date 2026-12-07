@@ -8,9 +8,10 @@ use static_assertions::const_assert;
 
 #[allow(unused_imports)]
 // #[cfg(not(feature = "defmt"))]
-// use log::{debug, error, info};
 use crate::station_config::StationConfig;
 // #[cfg(feature = "defmt")]
+
+#[allow(unused_imports)]
 use defmt::{debug, error, info};
 // use crate::uart_handler::RadioCommand;
 use crate::uart_handler::{UartHandler, UartHandlerError, command::Command};

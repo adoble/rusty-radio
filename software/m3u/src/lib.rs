@@ -151,7 +151,7 @@ impl<const MAX_URL_LEN: usize> Default for M3U<MAX_URL_LEN> {
     }
 }
 
-#[derive(PartialEq, Eq, Debug, Clone)]
+#[derive(PartialEq, Eq, Debug, Clone, defmt::Format)]
 pub enum M3UError {
     Utf8ConversionError(Utf8Error),
     UrlTooLong,

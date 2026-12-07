@@ -320,7 +320,7 @@ where
 {
 }
 
-#[derive(Clone, Copy, Debug)]
+#[derive(Clone, Copy, Debug, defmt::Format)]
 pub enum DriverError {
     /// An error reading control (SCI) data
     SpiControlRead,

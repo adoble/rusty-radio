@@ -1,12 +1,15 @@
+include = ["defmt-config.toml"]
+
 # Target for esp32c3
 [target.riscv32imc-unknown-none-elf]
-runner = "espflash flash --monitor"
+# runner = "espflash flash --monitor"
+runner = "probe-rs run --chip=esp32c3 --preverify --always-print-stacktrace --no-location"
 
 # [target.xtensa-esp32s3-none-elf]
 # runner = "espflash flash --monitor"
 
 [env]
-ESP_LOG="info"
+#ESP_LOG="info"
 
 # Tuning base on https://github.com/esp-rs/esp-hal/issues/1605#issuecomment-2133150064
 # WARNING: Any changes in these environment varaibles has to be followed by 
@@ -32,6 +35,8 @@ rustflags = [
   "-C", "force-frame-pointers",
   "-C", "link-arg=-Tlinkall.x",
   #"-C", "link-arg=-Trom_functions.x",
+  # --- For using defmt. Doing this here as have no build.rs script ---   
+  "-C", "link-arg=-Tdefmt.x", 
 
 ]
 

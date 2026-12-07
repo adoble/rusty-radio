@@ -4,7 +4,9 @@ use core::fmt::Write;
 /// Receives the serial command and pushes them to the radio command channel
 use embassy_sync::{blocking_mutex::raw::CriticalSectionRawMutex, watch::Sender};
 use heapless::String;
-use log::*;
+
+#[allow(unused_imports)]
+use defmt::{debug, error, info};
 
 use crate::radio_stations::{RadioStation, RadioStations};
 use crate::task::sync::{StationChangeSender, STATION_CHANGE_WATCH};

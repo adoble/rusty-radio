@@ -8,6 +8,7 @@ embassy-embedded-hal = "0.3.0"
 embassy-sync = "0.6.1"
 embedded-hal = "1.0.0"
 embedded-hal-async = "1.0.0"
+defmt = "1.2.0"
 
 [dev-dependencies]
 embedded-hal-bus = { version = "0.2.0", features = ["async"] }

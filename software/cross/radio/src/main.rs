@@ -68,9 +68,16 @@ use mcp23s17_async::Mcp23s17;
 
 // use ra8875::RA8875;
 
-use log::*;
+#[allow(unused_imports)]
+use defmt::{debug, error, info};
+use panic_rtt_target as _;
 
 use esp_alloc as _;
+
+// #[panic_handler]
+// fn panic(_: &core::panic::PanicInfo) -> ! {
+//     loop {}
+// }
 
 use crate::{constants::STATIONS_URL, hardware::WifiHardware, radio_stations::RadioStationsError};
 
@@ -91,18 +98,14 @@ type Vs1053DriverType<'a> = Vs1053Driver<
 pub type MultiplexerDriverType<'a> =
     Mcp23s17<SpiDeviceWithConfig<'a, CriticalSectionRawMutex, Spi<'a, esp_hal::Async>, Output<'a>>>;
 
-#[panic_handler]
-fn panic(_: &core::panic::PanicInfo) -> ! {
-    loop {}
-}
-
 esp_bootloader_esp_idf::esp_app_desc!();
 
 // #[esp_hal_embassy::main]
 #[esp_rtos::main]
 async fn main(spawner: Spawner) {
-    #[cfg(not(feature = "no_log"))]
-    esp_println::logger::init_logger(log::LevelFilter::Debug);
+    // #[cfg(not(feature = "no_log"))]
+    // esp_println::logger::init_logger(log::LevelFilter::Debug);
+    rtt_target::rtt_init_defmt!();
 
     info!("Rusty Radio started");
 

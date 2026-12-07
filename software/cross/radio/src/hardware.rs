@@ -20,11 +20,16 @@ use esp_radio::{
 };
 // use esp_wifi::EspWifiController;
 
+
+
 use embassy_net::{Runner, Stack};
 
 use static_cell::StaticCell;
 
 use crate::constants::NUMBER_SOCKETS_STACK_RESOURCES;
+#[allow(unused_imports)]
+use defmt::{debug, error, info};
+
 
 //static ESP_WIFI_CONTROLLER: StaticCell<EspWifiController<'static>> = StaticCell::new();
 static ESP_WIFI_CONTROLLER: StaticCell<Controller<'static>> = StaticCell::new();
@@ -83,7 +88,7 @@ impl Hardware {
         let uart = match Uart::new(peripherals.UART0, uart_config) {
             Ok(u) => u,
             Err(e) => {
-                esp_println::println!("UART config rejected: {:?}", e);
+                error!("UART config rejected: {:?}", e);
                 esp_hal::system::software_reset()
             }
         };

@@ -35,7 +35,6 @@ use embedded_io_async::{Read, Write}; // Import the Write trait
 use heapless::{String, Vec};
 
 #[allow(unused_imports)]
-// use log::{debug, error, info};
 use defmt::{debug, error, info};
 
 pub mod command;

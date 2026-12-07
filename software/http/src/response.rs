@@ -13,7 +13,7 @@ pub struct Response {
     pub size: usize, //TODO
 }
 
-#[derive(Default, Debug, Clone, PartialEq, Eq)]
+#[derive(Default, Debug, Clone, PartialEq, Eq, defmt::Format)]
 pub enum ResponseStatusCode {
     Informational(u16),
     Successful(u16),

@@ -25,7 +25,8 @@ use crate::task::sync::{StationChangeReceiver, MUSIC_PIPE, START_PLAYING, STATIO
 
 use http::{Method, Request, Response, ResponseStatusCode, MAX_URL_LEN};
 
-use log::*;
+#[allow(unused_imports)]
+use defmt::{debug, error, info};
 
 // Empirically determined value. This value  has to be used in
 // conjunction with the wifi tuning parameters in .cargo/config.toml
@@ -48,7 +49,7 @@ enum ContentType {
     ExtendedM3U(String<MAX_URL_LEN>),
 }
 
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq, defmt::Format)]
 enum StreamError {
     // Recoverabe errors. These are problems with the station.
     // The user is given is ability to change the station if it

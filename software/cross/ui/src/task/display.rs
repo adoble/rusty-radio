@@ -1,4 +1,3 @@
-//use log::*;
 use defmt::{debug, error, info};
 
 use crate::task::sync::TunerEvent;

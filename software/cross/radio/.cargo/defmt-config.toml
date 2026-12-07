@@ -1,0 +1,5 @@
+# User / run time settings 
+[env]
+# For any imported modules/crates that use defmt, set the logging level to warn.
+# For rust_radio set the logging level to debug.
+DEFMT_LOG = "warn,rusty_radio=debug"

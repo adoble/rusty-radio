@@ -5,7 +5,6 @@ use esp_hal::{Async, gpio::Input, uart::Uart};
 
 //use embedded_io_async::{Read, Write}; // Import the Write trait
 
-// use log::*;
 #[allow(unused_imports)]
 use defmt::{debug, error, info};
 

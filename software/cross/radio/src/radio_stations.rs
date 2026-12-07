@@ -11,7 +11,7 @@ use embassy_net::{
 };
 
 #[allow(unused_imports)]
-use log::*;
+use defmt::{debug, error, info};
 
 // use core::sync::atomic::{AtomicBool, Ordering};
 use reqwless::{client::HttpClient, request::Method};

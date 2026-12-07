@@ -5,7 +5,6 @@ use crate::task::sync::{TunerDirection, TunerEvent, TunerEventsChannelPublisher}
 use radio_control_protocol::StationConfig;
 
 #[allow(unused_imports)]
-//use log::{debug, error, info};
 use defmt::{debug, error, info};
 
 use periodic_map::PeriodicMap;

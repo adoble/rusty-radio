@@ -10,5 +10,5 @@ license = "MIT OR Apache-2.0"
 heapless = "0.8.0"
 httparse = {version = "1.10.1", default-features = false}
 nourl = "0.1.4"
-
+defmt = "1.2.0"
 
