@@ -1,5 +1,5 @@
 use embassy_time::{Duration, WithTimeout};
-use esp_hal::{Async, gpio::Input, uart::Uart};
+use esp_hal::{Async, uart::Uart};
 
 // use embassy_sync::{blocking_mutex::raw::CriticalSectionRawMutex, mutex::Mutex};
 
