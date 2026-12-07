@@ -55,7 +55,6 @@ use static_cell::StaticCell;
 // use crate::task::sync::{TunerEventsChannelPublisher, TunerEventsChannelSubscriber};
 
 #[allow(unused_imports)]
-// use log::{debug, error, info, warn};
 use defmt::{debug, error, info};
 
 // The address of the mcp23s17 device. This is hardwired on the front panel.
@@ -153,6 +152,7 @@ async fn main(spawner: Spawner) {
     // then the old loaded configuration will be used and any new configuration will
     // not be loaded.
     hardware.radio_ready.wait_for_low().await;
+    hardware.enable_serial.set_low();
 
     info!("Radio ready");
 

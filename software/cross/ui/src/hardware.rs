@@ -2,7 +2,7 @@
 // Based on https://users.rust-lang.org/t/how-to-borrow-peripherals-struct/83565/3
 use esp_hal::{
     Async,
-    gpio::{Input, InputConfig, Level, Output, OutputConfig, Pull},
+    gpio::{DriveMode::OpenDrain, Input, InputConfig, Level, Output, OutputConfig, Pull},
     interrupt::software::{SoftwareInterrupt, SoftwareInterruptControl},
     peripherals::Peripherals,
     spi::master::{Config as SpiConfig, Spi},
@@ -23,6 +23,9 @@ pub struct Hardware {
 
     /// Radio ready pin
     pub radio_ready: Input<'static>,
+
+    /// Enbale serial
+    pub enable_serial: Output<'static>,
 
     // /// Tx pin of the UART
     // pub tx_pin: Output<'static>,
@@ -79,6 +82,12 @@ impl Hardware {
             radio_ready: Input::new(
                 peripherals.GPIO5,
                 InputConfig::default().with_pull(Pull::None),
+            ),
+
+            enable_serial: Output::new(
+                peripherals.GPIO4,
+                Level::High,
+                OutputConfig::default().with_drive_mode(OpenDrain),
             ),
 
             // Configured UART peripheral
