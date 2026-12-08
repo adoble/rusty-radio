@@ -88,7 +88,11 @@ async fn process_command(
 
             response
         }
-        RadioCommand::Detune => todo!(),
+        RadioCommand::Detune => {
+            station_change_sender.send(None);
+            let response = Parameters::new(); // Empty response
+            response
+        }
         RadioCommand::Config => {
             // TODO not all presets set
             let mut response = Parameters::new();
