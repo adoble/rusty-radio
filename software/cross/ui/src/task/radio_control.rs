@@ -101,26 +101,26 @@ where
     // #[cfg(feature = "solo")]
     // return Ok(debug_station_config());
 
-    // let station_config = match load_station_config_from_radio(uart)
-    //     .with_timeout(UART_TIMEOUT)
-    //     .await
-    //     .map_err(|_| RadioControlProtocolError::Timeout)?
-    // {
-    //     Ok(station_config) => station_config,
-    //     Err(e) => {
-    //         error!("Could not load station from radio, error:{:?}", e);
-    //         return Err(RadioControlProtocolError::CannotLoadStationConfig);
-    //     }
-    // };
-
-    // Again without timeout
-    let station_config = match load_station_config_from_radio(uart).await {
+    let station_config = match load_station_config_from_radio(uart)
+        .with_timeout(UART_TIMEOUT)
+        .await
+        .map_err(|_| RadioControlProtocolError::Timeout)?
+    {
         Ok(station_config) => station_config,
         Err(e) => {
             error!("Could not load station from radio, error:{:?}", e);
             return Err(RadioControlProtocolError::CannotLoadStationConfig);
         }
     };
+
+    // // Again without timeout
+    // let station_config = match load_station_config_from_radio(uart).await {
+    //     Ok(station_config) => station_config,
+    //     Err(e) => {
+    //         error!("Could not load station from radio, error:{:?}", e);
+    //         return Err(RadioControlProtocolError::CannotLoadStationConfig);
+    //     }
+    // };
 
     Ok(station_config)
 }
