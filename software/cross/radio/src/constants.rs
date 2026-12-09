@@ -4,9 +4,7 @@
 
 // URL where the list of stations are for rusty-radio
 // pub const STATIONS_URL: &str = "http://andrew-doble.hier-im-netz.de/ir/rr-stations.txt";
-// TODO make this loaded from an environment varaible
-pub const STATIONS_URL: &str =
-    "http://storage.googleapis.com/internet-radio-stations/rr-stations.txt";
+pub const STATIONS_URL: &str = env!("RUSTY_RADIO_STATIONS_URL");
 
 //pub const NUMBER_SOCKETS_STACK_RESOURCES: usize = 3;
 // Need double the number of reseources (from the usual 3) as we are setting up two sockets:
