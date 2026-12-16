@@ -9,7 +9,7 @@ resolver = "2"
 embedded-io = {version = "0.7.1", features = ["defmt"]}
 embedded-io-async = {version = "0.7.0", features = ["defmt"]}
 # embedded-hal-nb = "1.0.0"
-heapless = "0.8.0"
+heapless = {version = "0.9.4", features = ["defmt"]}
 itoa = "1.0.18"
 #nb = "1.1.0"
 static_assertions = "1.1.0"

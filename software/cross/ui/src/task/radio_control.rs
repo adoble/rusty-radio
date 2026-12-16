@@ -47,6 +47,7 @@ pub async fn run_radio_control<U>(
                 Ok(station_name) => match station_name {
                     Some(station_name) => {
                         // Publish the selected station name so that it can be displayed.
+                        info!("Selected :{}", station_name);
                         tuner_event_publisher
                             .publish(TunerEvent::StationSelected(station_name))
                             .await

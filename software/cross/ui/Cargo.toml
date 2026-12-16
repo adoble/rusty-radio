@@ -45,7 +45,8 @@ rtt-target       = { version = "0.6.2", features = ["defmt"] }
 
 # radio-control-protocol = {path = "../../radio-control-protocol", features=["defmt"]}
 radio-control-protocol = {path = "../../radio-control-protocol"}
-heapless = "0.8.0"
+# heapless = "0.8.0"
+heapless = {version = "0.9.4", features = ["defmt"]}
 
 
 # These are only used for testing on the target and can be removed when development is done.
