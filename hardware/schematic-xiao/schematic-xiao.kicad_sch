@@ -4819,12 +4819,12 @@
 		(uuid "f2f7ef96-9984-43ce-a4cd-838a55a8db22")
 	)
 	(no_connect
-		(at 212.09 88.9)
-		(uuid "100e140d-2270-4756-8956-524162d2fb04")
+		(at 121.92 201.93)
+		(uuid "0a3533b2-c85e-43dc-9214-6b7fd7d119a6")
 	)
 	(no_connect
-		(at 121.92 209.55)
-		(uuid "23aa7bfc-c939-4c9a-b2f9-3a2e65ed581a")
+		(at 212.09 88.9)
+		(uuid "100e140d-2270-4756-8956-524162d2fb04")
 	)
 	(no_connect
 		(at 95.25 181.61)
@@ -6087,16 +6087,6 @@
 	)
 	(wire
 		(pts
-			(xy 121.92 201.93) (xy 135.89 201.93)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a0473f88-0aae-468f-a338-8722c3b27e4a")
-	)
-	(wire
-		(pts
 			(xy 139.7 175.26) (xy 182.88 175.26)
 		)
 		(stroke
@@ -6697,6 +6687,16 @@
 	)
 	(wire
 		(pts
+			(xy 121.92 209.55) (xy 137.16 209.55)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "eee60ad3-b5c0-4700-8da7-0dc9f4066248")
+	)
+	(wire
+		(pts
 			(xy 294.64 196.85) (xy 313.69 196.85)
 		)
 		(stroke
@@ -7238,7 +7238,7 @@
 		(uuid "9166a0b4-ef99-444e-8249-d5d94ca5d79d")
 	)
 	(label "~{ENABLE-SERIAL}"
-		(at 123.19 201.93 0)
+		(at 121.92 209.55 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -7287,7 +7287,7 @@
 		)
 		(uuid "afd8378a-7622-4792-9b3b-d6b8825b3d43")
 	)
-	(label "DISP_CS"
+	(label "DISP-CS"
 		(at 303.53 217.17 0)
 		(effects
 			(font
