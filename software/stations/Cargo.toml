@@ -5,4 +5,4 @@ edition = "2021"
 
 [dependencies]
 csv-core = "0.1.12"
-heapless = "0.8.0"
+heapless = {version = "0.9.4", features = ["defmt"]}

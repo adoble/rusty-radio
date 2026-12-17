@@ -7,7 +7,7 @@ license = "MIT OR Apache-2.0"
 
 [dependencies]
 # Use heapless for fixed-size strings and collections
-heapless = "0.8.0"
+heapless = {version = "0.9.4", features = ["defmt"]}
 httparse = {version = "1.10.1", default-features = false}
 nourl = "0.1.4"
 defmt = "1.2.0"
