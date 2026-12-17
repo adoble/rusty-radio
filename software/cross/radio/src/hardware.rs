@@ -2,7 +2,7 @@
 // Based on https://users.rust-lang.org/t/how-to-borrow-peripherals-struct/83565/3
 // TODO Correct this to use the new versions of the esp wifi crates.
 use esp_hal::{
-    gpio::{DriveMode, Input, InputConfig, Level, Output, OutputConfig, Pull},
+    gpio::{Input, InputConfig, Level, Output, OutputConfig, Pull},
     interrupt::software::{SoftwareInterrupt, SoftwareInterruptControl},
     // peripherals::TIMG1,
     peripherals::{Peripherals, WIFI},
@@ -20,8 +20,6 @@ use esp_radio::{
 };
 // use esp_wifi::EspWifiController;
 
-
-
 use embassy_net::{Runner, Stack};
 
 use static_cell::StaticCell;
@@ -29,7 +27,6 @@ use static_cell::StaticCell;
 use crate::constants::NUMBER_SOCKETS_STACK_RESOURCES;
 #[allow(unused_imports)]
 use defmt::{debug, error, info};
-
 
 //static ESP_WIFI_CONTROLLER: StaticCell<EspWifiController<'static>> = StaticCell::new();
 static ESP_WIFI_CONTROLLER: StaticCell<Controller<'static>> = StaticCell::new();

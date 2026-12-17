@@ -64,7 +64,7 @@ static_assertions::const_assert!(true);
 
 use vs1053_driver::Vs1053Driver;
 
-use mcp23s17_async::Mcp23s17;
+// use mcp23s17_async::Mcp23s17;
 
 // use ra8875::RA8875;
 
@@ -79,7 +79,7 @@ use esp_alloc as _;
 //     loop {}
 // }
 
-use crate::{constants::STATIONS_URL, hardware::WifiHardware, radio_stations::RadioStationsError};
+use crate::{constants::STATIONS_URL, hardware::WifiHardware};
 
 static STACK: StaticCell<embassy_net::Stack> = StaticCell::new();
 
@@ -95,8 +95,8 @@ type Vs1053DriverType<'a> = Vs1053Driver<
     AsyncDelay,
 >;
 
-pub type MultiplexerDriverType<'a> =
-    Mcp23s17<SpiDeviceWithConfig<'a, CriticalSectionRawMutex, Spi<'a, esp_hal::Async>, Output<'a>>>;
+// pub type MultiplexerDriverType<'a> =
+//     Mcp23s17<SpiDeviceWithConfig<'a, CriticalSectionRawMutex, Spi<'a, esp_hal::Async>, Output<'a>>>;
 
 esp_bootloader_esp_idf::esp_app_desc!();
 
@@ -201,6 +201,8 @@ async fn main(spawner: Spawner) {
     // before continuing.
     wifi_hardware.sta_stack.wait_link_up().await;
     wifi_hardware.sta_stack.wait_config_up().await;
+
+    info!("STATIONS_URL: {}", STATIONS_URL);
 
     // Read the stations from the web. Note that this also signals the
     // initial station to other tasks.
