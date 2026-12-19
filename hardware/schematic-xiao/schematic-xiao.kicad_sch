@@ -4831,10 +4831,6 @@
 		(uuid "251db8f8-914d-4cde-aa9f-41dda0db3fe6")
 	)
 	(no_connect
-		(at 121.92 78.74)
-		(uuid "3b739601-2716-4373-ad89-811de67e2936")
-	)
-	(no_connect
 		(at 313.69 212.09)
 		(uuid "5df21265-3c82-4513-a0c5-4c91d192d6bc")
 	)
@@ -5824,6 +5820,16 @@
 			(type dash)
 		)
 		(uuid "70195d5b-ce24-4039-8475-1b9a9dc66b4e")
+	)
+	(wire
+		(pts
+			(xy 121.92 78.74) (xy 127 78.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7075d1a4-54b8-4b36-a0c3-33f1451f1c4e")
 	)
 	(bus
 		(pts
@@ -7558,6 +7564,28 @@
 			(justify left bottom)
 		)
 		(uuid "fe386263-4ffb-4b1f-8e51-8f914eff4b6f")
+	)
+	(global_label "HEARTBEAT"
+		(shape input)
+		(at 127 78.74 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "aa0ad012-7454-44bc-becd-0478a9a1a68e")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 140.2661 78.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
 	)
 	(symbol
 		(lib_id "power:+5V")

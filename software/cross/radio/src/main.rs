@@ -23,6 +23,7 @@ use hardware::Hardware;
 mod task;
 use task::{
     command_processor::process_commands,
+    heartbeat::heartbeat,
     play_music::play_music,
     stream::stream,
     sync::CODEC_DRIVER,
@@ -70,6 +71,7 @@ use vs1053_driver::Vs1053Driver;
 
 #[allow(unused_imports)]
 use defmt::{debug, error, info};
+use defmt_rtt as _;
 use panic_rtt_target as _;
 
 use esp_alloc as _;
@@ -214,8 +216,11 @@ async fn main(spawner: Spawner) {
     )
     .await
     .unwrap_or_else(|e| {
+        error!("Could not read radio stations: {:?}", e);
         panic!("Could not read radio stations: {:?}", e);
     });
+
+    spawner.spawn(heartbeat(hardware.heartbeat)).ok();
 
     //.expect("Could not read radio stations.");
     static RADIO_STATIONS: StaticCell<RadioStations> = StaticCell::new();

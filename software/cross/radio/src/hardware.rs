@@ -42,6 +42,8 @@ pub struct Hardware {
     pub reset_codec: Output<'static>,
     pub radio_ready: Output<'static>,
 
+    pub heartbeat: Output<'static>,
+
     pub system_timer: SystemTimer<'static>,
     //pub timer_group: TimerGroup<'static, TIMG1<'static>>,
     pub rng: Rng,
@@ -111,6 +113,9 @@ impl Hardware {
                 Level::High,
                 OutputConfig::default().with_pull(Pull::None),
             ),
+
+            // Is the processor still alive.
+            heartbeat: Output::new(peripherals.GPIO9, Level::Low, OutputConfig::default()),
 
             // Intially set high to display the diplay.
             //disp_cs: Output::new(peripherals.GPIO8, Level::High, output_config),

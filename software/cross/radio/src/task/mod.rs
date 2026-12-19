@@ -9,3 +9,5 @@ pub mod wifi_tasks;
 pub mod stream;
 
 pub mod command_processor;
+
+pub mod heartbeat;
