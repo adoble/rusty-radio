@@ -518,6 +518,7 @@ impl<const NAME_LEN: usize, const URL_LEN: usize, const NUM_PRESETS: usize> core
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
 pub enum StationError {
     /// The station URL added is not in UTF8
     UrlNotUtf8,

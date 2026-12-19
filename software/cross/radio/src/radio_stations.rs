@@ -11,7 +11,7 @@ use embassy_net::{
 };
 
 #[allow(unused_imports)]
-use defmt::{debug, error, info};
+use defmt::{debug, error, info, Format};
 
 // use core::sync::atomic::{AtomicBool, Ordering};
 use reqwless::{client::HttpClient, request::Method};
@@ -65,7 +65,7 @@ pub async fn radio_stations(
     Ok(stations)
 }
 
-#[derive(Debug)]
+#[derive(Debug, defmt::Format)]
 pub enum RadioStationsError {
     Http(reqwless::Error),
 
