@@ -3,7 +3,8 @@ include = ["defmt-config.toml"]
 # Target for esp32c3
 [target.riscv32imc-unknown-none-elf]
 # runner = "espflash flash --monitor"
-runner = "probe-rs run --chip=esp32c3 --preverify --always-print-stacktrace --no-location"
+# runner = "probe-rs run --chip=esp32c3 --preverify --always-print-stacktrace --no-location"
+runner = "probe-rs run --chip=esp32c3 --preverify --always-print-stacktrace "
 
 # [target.xtensa-esp32s3-none-elf]
 # runner = "espflash flash --monitor"
@@ -36,7 +37,7 @@ rustflags = [
   "-C", "link-arg=-Tlinkall.x",
   #"-C", "link-arg=-Trom_functions.x",
   # --- For using defmt. Doing this here as have no build.rs script ---   
-  "-C", "link-arg=-Tdefmt.x", 
+   "-C", "link-arg=-Tdefmt.x", 
 
 ]
 
