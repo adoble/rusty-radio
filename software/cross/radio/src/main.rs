@@ -34,6 +34,8 @@ use task::{
 mod radio_stations;
 use radio_stations::{radio_stations, RadioStations};
 
+mod diagnostics;
+
 // mod radio_errorX;
 // use radio_errorX::RadioError;
 
@@ -71,7 +73,7 @@ use vs1053_driver::Vs1053Driver;
 
 #[allow(unused_imports)]
 use defmt::{debug, error, info};
-use defmt_rtt as _;
+// use defmt_rtt as _;
 use panic_rtt_target as _;
 
 use esp_alloc as _;
@@ -118,6 +120,8 @@ async fn main(spawner: Spawner) {
     // esp_alloc::heap_allocator!(size: 48 * 1024); //Recommended
     esp_alloc::heap_allocator!(size: 76 * 1024); // This worked
 
+    diagnostics::report_memory("BASELINE");
+
     // Initialise gpio ,spi and wifi peripherals. The initialised peripherals are then fields in the hardware struct
     // and are given symbolic names.
     let mut hardware = Hardware::init::<NUMBER_SOCKETS_STACK_RESOURCES>(peripherals);
@@ -134,6 +138,8 @@ async fn main(spawner: Spawner) {
 
     // The stack needs to be static so that it can be used in tasks.
     STACK.init(wifi_hardware.sta_stack);
+
+    diagnostics::report_memory("AFTER WIFI INITIALIZATION");
 
     // Need to convert the spi driver into an static blocking async version so that if can be accepted
     // by vs1053_driver::Vs1052Driver (which takes embedded_hal_async::spi::SpiDevice)
@@ -203,8 +209,6 @@ async fn main(spawner: Spawner) {
     wifi_hardware.sta_stack.wait_link_up().await;
     wifi_hardware.sta_stack.wait_config_up().await;
 
-    info!("STATIONS_URL: {}", STATIONS_URL);
-
     // Read the stations from the web. Note that this also signals the
     // initial station to other tasks.
     // TODO improve the error handling
@@ -229,7 +233,11 @@ async fn main(spawner: Spawner) {
     // Streaming and playing music
     spawner.spawn(stream(wifi_hardware.sta_stack)).ok();
 
+    diagnostics::report_memory("AFTER STREAMING");
+
     spawner.spawn(play_music()).ok();
+
+    diagnostics::report_memory("AFTER PLAY MUSIC");
 
     // Process the serial commands comming from the UI processor
     spawner
