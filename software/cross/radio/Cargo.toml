@@ -30,7 +30,6 @@ description = "An internet radio using an ESP32-C3"
 
 embassy-executor = "0.9.0"
 
-#embassy-time = "0.4.0"
 embassy-time = "0.5.0"
 
 embedded-hal-async = "1.0.0"
@@ -56,7 +55,6 @@ embedded-io = { version = "0.6.1", default-features = false }
 #  ] }
 
 
-# esp-hal = { version = "=1.0.0", features = ["esp32c3", "unstable"] }
 esp-hal = { version = "=1.0.0", features = ["esp32c3", "unstable"] }
 
 
@@ -67,7 +65,6 @@ esp-alloc = {version = "0.9.0", features = ["esp32c3"]}
 # esp-println = { version = "0.16.0", features = ["esp32c3"] }
 #esp-println = { version = "0.17.0", features = ["esp32c3", "log-04"] }
 #log = { version = "0.4", default-features = false }  # no_std compatible
-# defmt = "1.0.1"
 defmt = "1.2.0"
 panic-rtt-target = { version = "0.2.0", features = ["defmt"] }
 rtt-target = { version = "0.6.2", features = ["defmt"] }
@@ -95,7 +92,7 @@ embassy-embedded-hal = "0.5.0"
 # Using older version.See https://github.com/drogue-iot/reqwless/issues/93
 # After the update of embassy-hal to 0.23.1 can compile with the latest version 
 # reqwless = "0.12.1"
-#reqwless = "0.13.0"
+reqwless = {version = "0.13.0", default-features = false, features = ["defmt"]}
 
 #embedded-nal-async = "0.8.0"
 static_assertions  = "1.1.0"
@@ -120,28 +117,18 @@ stations = {path = "../../stations", features = ["defmt"]}
 m3u = {path = "../../m3u"}
 # ra8875 = {path = "../../ra8875"}
 
-#mcp23s17-async = "0.1.0"
-#mcp23s17-async =  { path = "../../mcp23s17-async" }
 
-# See [issue 2](https://github.com/Fundevoge/mcp23s17-async/issues/2)
-mcp23s17-async = { git = "https://github.com/Fundevoge/mcp23s17-async.git" }
 
-# periodic-map = {path = "../../periodic-map"}
-
-reqwless = {version = "0.13.0", default-features = false, features = ["defmt"]}
 
 esp-bootloader-esp-idf = {version = "0.4.0", features = ["esp32c3"]}
 
-#reqwless = "0.12.1"
 
-#nutype = { version = "0.6.1", default-features = false }
 
 
 
 [features]
 # Turning on this feature shows the statitics on reading a stream of data.
 stats = []
-no_log = []
 
 [profile.dev]
 # When using  `defmt` and need to see the values of variables during debugging

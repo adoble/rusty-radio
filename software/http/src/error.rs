@@ -1,4 +1,4 @@
-use defmt::{Debug2Format, Format};
+use defmt::Format;
 
 #[derive(Debug, Clone, PartialEq, Eq, Format)]
 pub enum RequestError {

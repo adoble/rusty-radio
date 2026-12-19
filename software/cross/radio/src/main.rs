@@ -105,7 +105,6 @@ esp_bootloader_esp_idf::esp_app_desc!();
 // #[esp_hal_embassy::main]
 #[esp_rtos::main]
 async fn main(spawner: Spawner) {
-    // #[cfg(not(feature = "no_log"))]
     // esp_println::logger::init_logger(log::LevelFilter::Debug);
     rtt_target::rtt_init_defmt!();
 

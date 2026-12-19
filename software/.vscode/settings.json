@@ -37,7 +37,7 @@
     ],
 
     "files.readonlyInclude": {
-    "cross/ui/**": false,
+    "cross/ui/**": true,
     "cross/radio/**": false,
   }
 

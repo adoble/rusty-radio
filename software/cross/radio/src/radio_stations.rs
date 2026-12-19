@@ -2,10 +2,7 @@ use crate::task::sync::StationChangeSender;
 
 use embassy_net::{
     dns::DnsSocket,
-    tcp::{
-        self,
-        client::{TcpClient, TcpClientState},
-    },
+    tcp::client::{TcpClient, TcpClientState},
     Stack,
     // IpAddress
 };
@@ -70,13 +67,6 @@ pub enum RadioStationsError {
     Http(reqwless::Error),
 
     StationConstruction(StationError),
-    // Old ???? TODO remove??
-    Dns,
-    Tcp(tcp::Error),
-    IpConnection,
-    MalformedUrl,
-    HttpRequest,
-    HeadersEndNotFound,
 }
 
 impl From<reqwless::Error> for RadioStationsError {
