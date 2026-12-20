@@ -7,7 +7,7 @@
       "path": "cross/radio"
     },
     {
-      "path": "cross/ui"
+      "path": "cross/controller"
     },
     {
       "path": "stations"

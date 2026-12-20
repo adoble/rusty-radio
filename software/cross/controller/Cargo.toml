@@ -1,11 +1,11 @@
 [package]
 edition      = "2024"
-name         = "ui"
+name         = "controller"
 rust-version = "1.88"
 version      = "0.1.0"
 
 [[bin]]
-name = "ui"
+name = "controller"
 test = false
 bench = false
 
@@ -27,6 +27,7 @@ embassy-time     = "0.5.0"
 critical-section = "1.2.0"
 static_cell      = "2.1.1"
 
+# TODO bring this into the project 
 mcp23s17-async = { git = "https://github.com/Fundevoge/mcp23s17-async.git" }
 
 # TODO bring this under the tuner and not as a seperate crate. It is much too lightweight

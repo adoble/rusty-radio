@@ -28,7 +28,7 @@
         //"Cargo.toml",
         "http/Cargo.toml",
         "cross/radio/Cargo.toml",
-        "cross/ui/Cargo.toml",
+        "cross/controller/Cargo.toml",
         "stations/Cargo.toml", 
         "m3u/Cargo.toml",
         "periodic-map/Cargo.toml",
@@ -37,7 +37,7 @@
     ],
 
     "files.readonlyInclude": {
-    "cross/ui/**": false,
+    "cross/controller/**": false,
     "cross/radio/**": true,
   }
 
