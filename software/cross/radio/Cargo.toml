@@ -129,6 +129,7 @@ esp-bootloader-esp-idf = {version = "0.4.0", features = ["esp32c3"]}
 [features]
 # Turning on this feature shows the statitics on reading a stream of data.
 stats = []
+mem-report= []
 
 [profile.dev]
 # When using  `defmt` and need to see the values of variables during debugging
