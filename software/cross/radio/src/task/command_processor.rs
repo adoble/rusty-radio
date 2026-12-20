@@ -45,7 +45,6 @@ pub async fn process_commands(
                     Err(e)
                 }
             };
-        debug!("Received command");
 
         let response = match result {
             Ok(v) => v,
@@ -72,8 +71,6 @@ async fn process_command(
     radio_stations: &'static RadioStations,
     station_change_sender: &StationChangeSender,
 ) -> Result<Parameters, RadioControlProtocolError> {
-    debug!("Entered process_command");
-
     let response = match command {
         RadioCommand::Station(id) => {
             let station = radio_stations

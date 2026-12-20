@@ -115,18 +115,13 @@ where
 
     /// Queries the configuation of the stations and return the number of stations
     pub async fn query_config(&mut self) -> Result<StationConfig, RadioControlProtocolError> {
-        debug!("Entered query_config");
-
         let cmd = Command::Config;
         let tx_parameters = Parameters::new();
 
-        debug!("query_config: about to send command");
         self.uart_handler
             .send_command(cmd, tx_parameters)
             .await
             .map_err(|_| UartHandlerError::SerialWrite)?;
-
-        debug!("query_config: sent command");
 
         let mut rx_parameters = Parameters::new();
 
@@ -178,8 +173,6 @@ where
 
     // TODO move this out to another struct just for receiving
     pub async fn receive_command(&mut self) -> Result<RadioCommand, RadioControlProtocolError> {
-        debug!("Entered receive_command");
-
         let number_bytes: usize;
         const RETRIES: usize = 20; // TODO where to put this constant
         let mut count: usize = 0;
@@ -204,8 +197,6 @@ where
 
         // let number_bytes = self.uart_handler.receive_frame().await?;
 
-        debug!("Received {} bytes", number_bytes);
-
         if number_bytes < 5 {
             return Err(RadioControlProtocolError::IllFormedReponse);
         }
@@ -214,8 +205,6 @@ where
         let command_bytes = self
             .command_span(framebuffer)
             .ok_or(RadioControlProtocolError::CommandNotFound)?; //TODO review the error handling here
-
-        debug!("receive_command::command_bytes: {:?}", command_bytes);
 
         let parsed_command = match &command_bytes[0..3] {
             b"STA" => self.parse_station_parameters(&command_bytes[3..])?,

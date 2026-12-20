@@ -133,12 +133,9 @@ async fn load_station_config_from_radio<U>(
 where
     U: embedded_io_async::Read + embedded_io_async::Write + 'static,
 {
-    debug!("entered load_station_config_from_radio");
     let mut radio_control_protocol = RadioControlProtocol::new(uart);
 
-    debug!("radio_control_protocol setup");
     let station_config = radio_control_protocol.query_config().await?;
-    debug!("stations configured");
 
     Ok(station_config)
 }

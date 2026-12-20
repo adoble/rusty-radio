@@ -157,11 +157,8 @@ async fn main(spawner: Spawner) {
     info!("Radio ready");
 
     // Get the stations configuration from the radio processor and make it static.
-    debug!("Before loading station config");
 
     let station_config = load_station_config(uart).await.unwrap();
-
-    debug!("Loaded station config");
 
     static STATION_CONFIG: StaticCell<StationConfig> = StaticCell::new();
     let station_config = STATION_CONFIG.init(station_config);
