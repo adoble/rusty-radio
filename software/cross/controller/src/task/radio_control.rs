@@ -15,9 +15,7 @@ use radio_control_protocol::{
 
 const UART_TIMEOUT: Duration = Duration::from_millis(100);
 
-use crate::task::sync::{
-    RadioReadySignal, TunerEvent, TunerEventsChannelPublisher, TunerEventsChannelSubscriber,
-};
+use crate::task::sync::{TunerEvent, TunerEventsChannelPublisher, TunerEventsChannelSubscriber};
 
 /// Process the events from the tuner
 #[embassy_executor::task]
