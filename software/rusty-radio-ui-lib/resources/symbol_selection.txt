@@ -1,0 +1,22 @@
+# Symbols for rust radio. Takedn from Fira Medium Nerd Font.
+
+# Wifi indication 
+0xf1eb
+
+# Battery low
+987809
+
+# Warning
+0xea6c
+
+# Error
+0xea87
+
+#  Information
+0xf02fd
+
+# chevron_left
+0xeab5
+
+# chevron_right
+0xeab6

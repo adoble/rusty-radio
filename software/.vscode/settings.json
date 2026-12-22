@@ -33,7 +33,8 @@
         "m3u/Cargo.toml",
         "periodic-map/Cargo.toml",
         "radio-control-protocol/Cargo.toml",
-        "mock-uart/Cargo.toml"
+        "mock-uart/Cargo.toml", 
+        "rusty-radio-ui-lib"
     ],
 
     "files.readonlyInclude": {
