@@ -18,7 +18,8 @@ static_assertions = "1.1.0"
 # defmt = {version = "1.0.1", optional = true}
 defmt = {version = "1.0.1"}
 # log = { version = "0.4", default-features = false , optional= true}  # no_std compatible
-
+panic-rtt-target = { version = "0.2.0", features = ["defmt"] }
+rtt-target       = { version = "0.6.2", features = ["defmt"] }
 
 
 

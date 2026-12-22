@@ -6,7 +6,7 @@ edition = "2024"
 [dependencies]
 embedded-graphics = "0.8.1"
 embedded-ttf = "0.2.2"
-heapless = "0.9.1"
+heapless = {version = "0.9.4", features = ["defmt"]}
 # rusttype = { version = "0.9.3", default-features = false, features = ["has-atomics"] }
 rusttype = { version = "0.9.3", default-features = false }
 #profont = "0.7.0"
