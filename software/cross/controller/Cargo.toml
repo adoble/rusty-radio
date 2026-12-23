@@ -34,6 +34,13 @@ mcp23s17-async = { git = "https://github.com/Fundevoge/mcp23s17-async.git" }
 # to be a seperate crate. 
 periodic-map = {path = "../../periodic-map"}
 
+# The display driver. This is not available in crates.io.
+#ra8875 = {git = "https://github.com/ReeceStevens/ra8875.git"}
+ra8875 = {path  = "../../ra8875"}
+
+# The user interface (as a lib) 
+rusty-radio-ui-lib = {path = "../../rusty-radio-ui-lib"}
+
 
 # Debugging with defmt
 defmt = "1.0.1"
